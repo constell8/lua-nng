@@ -475,6 +475,7 @@ int lnng_socket_get(lua_State *L){
 	int ref = luaL_ref(L,LUA_REGISTRYINDEX);//{socket_m},{socket}
 	lua_pop(L,2);//
 	lua_rawgeti(L,LUA_REGISTRYINDEX,ref);//any
+	luaL_unref(L,LUA_REGISTRYINDEX,ref);
 	return 1;
 }
 
@@ -547,6 +548,7 @@ int lnng_dialer_get(lua_State *L){
 	int ref = luaL_ref(L,LUA_REGISTRYINDEX);//{socket_m},{socket}
 	lua_pop(L,2);//
 	lua_rawgeti(L,LUA_REGISTRYINDEX,ref);//any
+	luaL_unref(L,LUA_REGISTRYINDEX,ref);
 	return 1;
 }
 
